@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現代 BMI 計算機 | Modern BMI Calculator</title>
+    <meta name="description" content="一個漂亮且直覺的現代 BMI 計算機，幫助您了解自己的身體質量指數。">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <main class="calculator-container">
+        <header>
+            <h1>BMI 計算機</h1>
+            <p>輕鬆掌握您的身體質量指數</p>
+        </header>
+
+        <form id="bmi-form">
+            <div class="input-group">
+                <label for="height">身高 (公分)</label>
+                <input type="number" id="height" name="height" placeholder="例如: 175" required min="50" max="300" step="0.1">
+            </div>
+
+            <div class="input-group">
+                <label for="weight">體重 (公斤)</label>
+                <input type="number" id="weight" name="weight" placeholder="例如: 65" required min="10" max="500" step="0.1">
+            </div>
+
+            <button type="submit" class="calculate-btn">
+                <span>計算 BMI</span>
+                <svg viewBox="0 0 24 24" fill="none" class="arrow-icon">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </form>
+
+        <div id="result-container" class="result-container hidden">
+            <div class="result-card">
+                <h3>您的 BMI 指數</h3>
+                <div class="bmi-value" id="bmi-value">--</div>
+                <div class="bmi-category" id="bmi-category">--</div>
+                <div class="bmi-range-bar">
+                    <div class="indicator" id="bmi-indicator"></div>
+                </div>
+                <div class="legend">
+                    <span class="legend-item"><span class="dot underweight-dot"></span>過輕</span>
+                    <span class="legend-item"><span class="dot normal-dot"></span>正常</span>
+                    <span class="legend-item"><span class="dot overweight-dot"></span>過重</span>
+                    <span class="legend-item"><span class="dot obese-dot"></span>肥胖</span>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
